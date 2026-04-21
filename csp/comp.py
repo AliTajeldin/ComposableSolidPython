@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import functools
 from typing import List, Self, Tuple, cast
 from solid2 import * # pyright: ignore
 from solid2.core.object_base import OpenSCADObject # pyright: ignore
@@ -17,7 +18,6 @@ class Comp(ABC):
     self._r_children : List[OpenSCADObject]= [] # rendered children
     self._rpos = (0,0,0) # last rendered position of this comp relative to parent.
     self._rdim = (0,0,0) # dimension of comp when it got rendered.
-    self._render_cache = 'not-rendered' # can't use None as marker as it is a valid render result
 
   @property
   def dim(s): return s._dim
@@ -63,23 +63,17 @@ class Comp(ABC):
     """TODO: add render description here"""
     ...
 
-  def _render(self) -> OpenSCADObject | None:
-    """use cached render to avoid calling `render` twice when same component
-       is placed twice inside parent"""
-    if self._render_cache == 'not-rendered':
-      self._render_cache = self.render()
-    return cast(OpenSCADObject | None, self._render_cache)
-
+  @functools.cache
   def render_all(self) -> OpenSCADObject:
     """render this component plus render_all of it's children"""
-    me_and_children : List[OpenSCADObject | None] = [self._render()] + self._r_children
+    me_and_children : List[OpenSCADObject | None] = [self.render()] + self._r_children
     me_and_children_filt = filter(None, me_and_children)
     return union()(*me_and_children_filt)
 
   def place(self,
             comp: Self,
-            rel_to: str = 'BL',
-            rel_to_comp: List[RelToCompT] | RelToCompT = [],
+            rel_to: str | None = None,
+            rel_to_comp: List[RelToCompT] | RelToCompT | None = None,
             rotation: str ='',
             offset: Vec3 = (0,0,0)):
     """places a child comp inside this comp.
@@ -139,12 +133,16 @@ class Comp(ABC):
       if pos == opt[2]:
         return pv - cv
       return 0
-    
-    dx = rel_to_offset(rel_to[0], 'LCR', pw, w)
-    dy = rel_to_offset(rel_to[1], 'FCB', pl, l)
-    dz = rel_to_offset(rel_to[2], 'BCT', ph, h)
 
+    (dx,dy,dz) = (0,0,0)
+    if rel_to:
+      if len(rel_to) != 3: raise ValueError("rel_to must be 3 characters")
+      dx = rel_to_offset(rel_to[0], 'LCR', pw, w)
+      dy = rel_to_offset(rel_to[1], 'FCB', pl, l)
+      dz = rel_to_offset(rel_to[2], 'BCT', ph, h)
 
+    if rel_to_comp is None:
+      rel_to_comp = []
     if type(rel_to_comp) == type(()):
       rel_to_comp_list = cast(List[RelToCompT], [rel_to_comp])
     else:
@@ -152,32 +150,32 @@ class Comp(ABC):
 
     for rtc in rel_to_comp_list:
       (c, r) = rtc
-      crp = c._rpos
-      crd = c._rdim
+      ref_c_rpos = c._rpos
+      ref_c_rdim = c._rdim
       if "L" == r:
-        dx = crp[0] - w
+        dx = ref_c_rpos[0] - w
       if "AL" == r:
-        dx = crp[0]
+        dx = ref_c_rpos[0]
       if "R" == r:
-        dx = crp[0] + crd[0]
+        dx = ref_c_rpos[0] + ref_c_rdim[0]
       if "AR" == r:
-        dx = crp[0] + crd[0] - w
+        dx = ref_c_rpos[0] + ref_c_rdim[0] - w
       if "F" == r:
-        dy = crp[1] + crd[1]
+        dy = ref_c_rpos[1] - l
       if "AF" == r:
-        dy = crp[1] + crd[1] - l
+        dy = ref_c_rpos[1]
       if "B" == r:
-        dy = crp[1] - l
+        dy = ref_c_rpos[1] + ref_c_rdim[1]
       if "AB" == r:
-        dy = crp[1]
+        dy = ref_c_rpos[1] + ref_c_rdim[1] - l
       if "T" == r:
-        dz = crp[2] + crd[2]
+        dz = ref_c_rpos[2] + ref_c_rdim[2]
       if "AT" == r:
-        dz = crp[2] + crd[2] - h
+        dz = ref_c_rpos[2] + ref_c_rdim[2] - h
       if "U" == r:
-        dz = crp[2] - h
+        dz = ref_c_rpos[2] - h
       if "AU" == r:
-        dz = crp[2]
+        dz = ref_c_rpos[2]
    
     comp._rpos = add_offsets((dx,dy,dz), offset)
     comp._rdim = (w,l,h)
