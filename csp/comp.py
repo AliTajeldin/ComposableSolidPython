@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
-from typing import Self
-from solid import *
-from solid.utils import *  # Not required, but the utils module is useful
+from typing import List, Self, Tuple, cast
+from solid2 import * # pyright: ignore
+from solid2.core.object_base import OpenSCADObject # pyright: ignore
 
 
 type RelToCompT = Tuple["Comp", str]

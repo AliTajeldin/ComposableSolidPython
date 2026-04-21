@@ -1,5 +1,7 @@
 import unittest
-from solid import OpenSCADObject, cube, Vec3 # pyright: ignore[reportMissingTypeStubs]
+from solid2 import * # pyright: ignore
+from solid2.core.object_base import OpenSCADObject # pyright: ignore
+
 from csp.comp import Comp, add_offsets
 
 
