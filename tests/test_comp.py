@@ -64,7 +64,6 @@ class TestRendering(TestCompBase):
         result = self.comp.render_all()
         self.assertIsNotNone(result)
 
-
 class TestPlace(unittest.TestCase):
     def setUp(self):
         self.parent = TestComp((100, 100, 100))
