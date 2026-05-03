@@ -77,120 +77,120 @@ class TestRendering(TestCompBase):
 class TestPlace(unittest.TestCase):
     def setUp(self):
         self.parent = BasicComp((100, 100, 100))
-        self.child = BasicComp((50, 50, 50)) # TODO: change dims to be different for diff axis (same below)
-        self.other = BasicComp((30, 30, 30))
+        self.child = BasicComp((40, 50, 60)) # TODO: change dims to be different for diff axis (same below)
+        self.other = BasicComp((15, 20, 25))
 
     def test_place_rel_to_and_comp_are_none(self):
         self.parent.place(self.child)
         self.assertEqual(self.child.rpos, (0,0,0))
     
-    def test_place_basic_position_LFB(self):
+    def test_place_rel_to_LFB(self):
         self.parent.place(self.child, rel_to='LFB')
         self.assertEqual(self.child.rpos, (0,0,0))
 
-    def test_place_basic_position_LFC(self):
+    def test_place_rel_to_LFC(self):
         self.parent.place(self.child, rel_to='LFC')
-        self.assertEqual(self.child.rpos, (0,0,25))
+        self.assertEqual(self.child.rpos, (0,0,20))
 
-    def test_place_basic_position_LFT(self):
+    def test_place_rel_to_LFT(self):
         self.parent.place(self.child, rel_to='LFT')
-        self.assertEqual(self.child.rpos, (0,0,50))
+        self.assertEqual(self.child.rpos, (0,0,40))
 
-    def test_place_basic_position_LCB(self):
+    def test_place_rel_to_LCB(self):
         self.parent.place(self.child, rel_to='LCB')
         self.assertEqual(self.child.rpos, (0,25,0))
 
-    def test_place_basic_position_LCC(self):
+    def test_place_rel_to_LCC(self):
         self.parent.place(self.child, rel_to='LCC')
-        self.assertEqual(self.child.rpos, (0,25,25))
+        self.assertEqual(self.child.rpos, (0,25,20))
 
-    def test_place_basic_position_LCT(self):
+    def test_place_rel_to_LCT(self):
         self.parent.place(self.child, rel_to='LCT')
-        self.assertEqual(self.child.rpos, (0,25,50))
+        self.assertEqual(self.child.rpos, (0,25,40))
 
-    def test_place_basic_position_LBB(self):
+    def test_place_rel_to_LBB(self):
         self.parent.place(self.child, rel_to='LBB')
         self.assertEqual(self.child.rpos, (0,50,0))
 
-    def test_place_basic_position_LBC(self):
+    def test_place_rel_to_LBC(self):
         self.parent.place(self.child, rel_to='LBC')
-        self.assertEqual(self.child.rpos, (0,50,25))
+        self.assertEqual(self.child.rpos, (0,50,20))
 
-    def test_place_basic_position_LBT(self):
+    def test_place_rel_to_LBT(self):
         self.parent.place(self.child, rel_to='LBT')
-        self.assertEqual(self.child.rpos, (0,50,50))
+        self.assertEqual(self.child.rpos, (0,50,40))
 
-    def test_place_basic_position_CFB(self):
+    def test_place_rel_to_CFB(self):
         self.parent.place(self.child, rel_to='CFB')
-        self.assertEqual(self.child.rpos, (25,0,0))
+        self.assertEqual(self.child.rpos, (30,0,0))
 
-    def test_place_basic_position_CFC(self):
+    def test_place_rel_to_CFC(self):
         self.parent.place(self.child, rel_to='CFC')
-        self.assertEqual(self.child.rpos, (25,0,25))
+        self.assertEqual(self.child.rpos, (30,0,20))
 
-    def test_place_basic_position_CFT(self):
+    def test_place_rel_to_CFT(self):
         self.parent.place(self.child, rel_to='CFT')
-        self.assertEqual(self.child.rpos, (25,0,50))
+        self.assertEqual(self.child.rpos, (30,0,40))
 
-    def test_place_basic_position_CCB(self):
+    def test_place_rel_to_CCB(self):
         self.parent.place(self.child, rel_to='CCB')
-        self.assertEqual(self.child.rpos, (25,25,0))
+        self.assertEqual(self.child.rpos, (30,25,0))
 
-    def test_place_basic_position_CCC(self):
+    def test_place_rel_to_CCC(self):
         self.parent.place(self.child, rel_to='CCC')
-        self.assertEqual(self.child.rpos, (25,25,25))
+        self.assertEqual(self.child.rpos, (30,25,20))
 
-    def test_place_basic_position_CCT(self):
+    def test_place_rel_to_CCT(self):
         self.parent.place(self.child, rel_to='CCT')
-        self.assertEqual(self.child.rpos, (25,25,50))
+        self.assertEqual(self.child.rpos, (30,25,40))
 
-    def test_place_basic_position_CBB(self):
+    def test_place_rel_to_CBB(self):
         self.parent.place(self.child, rel_to='CBB')
-        self.assertEqual(self.child.rpos, (25,50,0))
+        self.assertEqual(self.child.rpos, (30,50,0))
 
-    def test_place_basic_position_CBC(self):
+    def test_place_rel_to_CBC(self):
         self.parent.place(self.child, rel_to='CBC')
-        self.assertEqual(self.child.rpos, (25,50,25))
+        self.assertEqual(self.child.rpos, (30,50,20))
 
-    def test_place_basic_position_CBT(self):
+    def test_place_rel_to_CBT(self):
         self.parent.place(self.child, rel_to='CBT')
-        self.assertEqual(self.child.rpos, (25,50,50))
+        self.assertEqual(self.child.rpos, (30,50,40))
 
-    def test_place_basic_position_RFB(self):
+    def test_place_rel_to_RFB(self):
         self.parent.place(self.child, rel_to='RFB')
-        self.assertEqual(self.child.rpos, (50,0,0))
+        self.assertEqual(self.child.rpos, (60,0,0))
 
-    def test_place_basic_position_RFC(self):
+    def test_place_rel_to_RFC(self):
         self.parent.place(self.child, rel_to='RFC')
-        self.assertEqual(self.child.rpos, (50,0,25))
+        self.assertEqual(self.child.rpos, (60,0,20))
 
-    def test_place_basic_position_RFT(self):
+    def test_place_rel_to_RFT(self):
         self.parent.place(self.child, rel_to='RFT')
-        self.assertEqual(self.child.rpos, (50,0,50))
+        self.assertEqual(self.child.rpos, (60,0,40))
 
-    def test_place_basic_position_RCB(self):
+    def test_place_rel_to_RCB(self):
         self.parent.place(self.child, rel_to='RCB')
-        self.assertEqual(self.child.rpos, (50,25,0))
+        self.assertEqual(self.child.rpos, (60,25,0))
 
-    def test_place_basic_position_RCC(self):
+    def test_place_rel_to_RCC(self):
         self.parent.place(self.child, rel_to='RCC')
-        self.assertEqual(self.child.rpos, (50,25,25))
+        self.assertEqual(self.child.rpos, (60,25,20))
 
-    def test_place_basic_position_RCT(self):
+    def test_place_rel_to_RCT(self):
         self.parent.place(self.child, rel_to='RCT')
-        self.assertEqual(self.child.rpos, (50,25,50))
+        self.assertEqual(self.child.rpos, (60,25,40))
 
-    def test_place_basic_position_RBB(self):
+    def test_place_rel_to_RBB(self):
         self.parent.place(self.child, rel_to='RBB')
-        self.assertEqual(self.child.rpos, (50,50,0))
+        self.assertEqual(self.child.rpos, (60,50,0))
 
-    def test_place_basic_position_RBC(self):
+    def test_place_rel_to_RBC(self):
         self.parent.place(self.child, rel_to='RBC')
-        self.assertEqual(self.child.rpos, (50,50,25))
+        self.assertEqual(self.child.rpos, (60,50,20))
 
-    def test_place_basic_position_RBT(self):
+    def test_place_rel_to_RBT(self):
         self.parent.place(self.child, rel_to='RBT')
-        self.assertEqual(self.child.rpos, (50,50,50))
+        self.assertEqual(self.child.rpos, (60,50,40))
 
     def test_invalid_rel_to(self):
         with self.assertRaises(ValueError):
@@ -199,101 +199,114 @@ class TestPlace(unittest.TestCase):
             self.parent.place(self.child, rel_to='RXT')
 
 
-    # TODO: rotation tests should assert on rendered w,l,h after rotation.
-    # TODO: add a single complex test case that does rel_to, rotation, and buch of other things.
-    # TODO: remove 'CCC' from all these calls.
     def test_place_rotation_L(self):
-        self.parent.place(self.child, rel_to='CCC', rotation='L')
+        self.parent.place(self.child, rotation='L')
+        self.assertEqual(self.child.rpos, (0,0,0))
+        self.assertEqual(self.child.rdim, (50,40,60))
 
     def test_place_rotation_R(self):
-        self.parent.place(self.child, rel_to='CCC', rotation='R')
+        self.parent.place(self.child, rotation='R')
+        self.assertEqual(self.child.rpos, (0,0,0))
+        self.assertEqual(self.child.rdim, (50,40,60))
 
     def test_place_rotation_YL(self):
-        self.parent.place(self.child, rel_to='CCC', rotation='YL')
+        self.parent.place(self.child, rotation='YL')
+        self.assertEqual(self.child.rpos, (0,0,0))
+        self.assertEqual(self.child.rdim, (60,50,40))
 
     def test_place_rotation_YR(self):
-        self.parent.place(self.child, rel_to='CCC', rotation='YR')
+        self.parent.place(self.child, rotation='YR')
+        self.assertEqual(self.child.rpos, (0,0,0))
+        self.assertEqual(self.child.rdim, (60,50,40))
 
     def test_place_rotation_F(self):
-        self.parent.place(self.child, rel_to='CCC', rotation='F')
+        self.parent.place(self.child, rotation='F')
+        self.assertEqual(self.child.rpos, (0,0,0))
+        self.assertEqual(self.child.rdim, (40,60,50))
 
     def test_place_rotation_B(self):
-        self.parent.place(self.child, rel_to='CCC', rotation='B')
+        self.parent.place(self.child, rotation='B')
+        self.assertEqual(self.child.rpos, (0,0,0))
+        self.assertEqual(self.child.rdim, (40,60,50))
+
 
     def test_place_offset(self):
-        original_pos = self.child.rpos
-        self.parent.place(self.child, rel_to='CCC', offset=(5, 10, 15))
-        self.assertIsNotNone(self.child.rpos)
-        self.assertNotEqual(original_pos, self.child.rpos)
+        self.parent.place(self.child, rel_to='CCC', offset=(10,20,30))
+        self.assertEqual(self.child.rpos, (40,45,50))
 
     def test_place_rel_to_comp_L(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'L'))
-        self.assertEqual(self.other.rpos, (-5,35,35))
+        self.assertEqual(self.other.rpos, (15,40,37.5))
 
     def test_place_rel_to_comp_AL(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'AL'))
-        self.assertEqual(self.other.rpos, (25,35,35))
+        self.assertEqual(self.other.rpos, (30,40,37.5))
 
     def test_place_rel_to_comp_R(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'R'))
-        self.assertEqual(self.other.rpos, (75,35,35))
+        self.assertEqual(self.other.rpos, (70,40,37.5))
 
     def test_place_rel_to_comp_AR(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'AR'))
-        self.assertEqual(self.other.rpos, (45,35,35))
+        self.assertEqual(self.other.rpos, (55,40,37.5))
 
     def test_place_rel_to_comp_F(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'F'))
-        self.assertEqual(self.other.rpos, (35,-5,35))
+        self.assertEqual(self.other.rpos, (42.5,5,37.5))
 
     def test_place_rel_to_comp_AF(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'AF'))
-        self.assertEqual(self.other.rpos, (35,25,35))
+        self.assertEqual(self.other.rpos, (42.5,25,37.5))
 
     def test_place_rel_to_comp_B(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'B'))
-        self.assertEqual(self.other.rpos, (35,75,35))
+        self.assertEqual(self.other.rpos, (42.5,75,37.5))
 
     def test_place_rel_to_comp_AB(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'AB'))
-        self.assertEqual(self.other.rpos, (35,45,35))
+        self.assertEqual(self.other.rpos, (42.5,55,37.5))
 
     def test_place_rel_to_comp_T(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'T'))
-        self.assertEqual(self.other.rpos, (35,35,75))
+        self.assertEqual(self.other.rpos, (42.5,40,80))
 
     def test_place_rel_to_comp_AT(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'AT'))
-        self.assertEqual(self.other.rpos, (35,35,45))
+        self.assertEqual(self.other.rpos, (42.5,40,55))
 
     def test_place_rel_to_comp_U(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'U'))
-        self.assertEqual(self.other.rpos, (35,35,-5))
+        self.assertEqual(self.other.rpos, (42.5,40,-5))
 
     def test_place_rel_to_comp_AU(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=(self.child, 'AU'))
-        self.assertEqual(self.other.rpos, (35,35,25))
+        self.assertEqual(self.other.rpos, (42.5,40,20))
 
     def test_rel_to_comp_multi(self):
         self.parent.place(self.child, rel_to='CCC')
         self.parent.place(self.other, rel_to='CCC', rel_to_comp=[(self.child, 'L'),(self.child, 'AU')])
-        self.assertEqual(self.other.rpos, (-5,35,25))
+        self.assertEqual(self.other.rpos, (15,40,20))
 
     def test_place_chained_rotations(self):
         self.parent.place(self.child, rel_to='CCC', rotation='L:R:F')
 
+    def test_place_complex(self):
+        self.parent.place(self.child, rel_to='CCC')
+        self.parent.place(self.other, rel_to='LBC', rel_to_comp=(self.child, 'AU'), offset=(0,5,0), rotation='YR')
+        self.assertEqual(self.other.rpos, (0,85,20))
+        self.assertEqual(self.other.rdim, (25,20,15))
 
 class TestAddOffsets(unittest.TestCase):
     def test_add_offsets(self):

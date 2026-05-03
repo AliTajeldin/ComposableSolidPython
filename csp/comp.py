@@ -52,12 +52,6 @@ class Comp(ABC):
     """one line description of what this comp is"""
     return type(self).__name__ + ': ' + self.dim_str_3d
 
-  def color(self, cv: Vec3, comp: OpenSCADObject):
-    """apply color vector to given comp and return the colored comp.
-       color vectors are an rgb tuple where each value is in range [0,255].
-    """
-    return color((cv[0]/255.0, cv[1]/255.0, cv[2]/255.0))(comp)
-
   @abstractmethod
   def render(self) -> OpenSCADObject | None:
     """TODO: add render description here"""
@@ -184,3 +178,18 @@ class Comp(ABC):
     self._r_children.append(out)
 
     return out
+
+  # --------- Helper methods ------------
+
+  def color(self, cv: Vec3, comp: OpenSCADObject):
+    """apply color vector to openscad rendered object.
+       color vectors are an rgb tuple where each value is in range [0,255].
+    """
+    return color((cv[0]/255.0, cv[1]/255.0, cv[2]/255.0))(comp)
+
+  # TODO: implement these funcs.
+  def fill_w_sphere(self):
+    ...
+  def fill_w_cylinder(self):
+    ...
+

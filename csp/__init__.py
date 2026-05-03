@@ -6,4 +6,3 @@ level = logging.INFO
 logging.basicConfig(level=level)
 
 from .comp import Comp  # pyright: ignore[reportUnusedImport]
-

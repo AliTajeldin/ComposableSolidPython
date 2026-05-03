@@ -27,8 +27,8 @@ dev = [
     "ruff>=0.1.0",
 ]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["csp"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
