@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch, MagicMock
 from solid2 import * # pyright: ignore
 from solid2.core.object_base import OpenSCADObject # pyright: ignore
 
@@ -320,6 +321,28 @@ class TestAddOffsets(unittest.TestCase):
     def test_add_offsets_negatives(self):
         result = add_offsets((-1, -2, -3), (1, 2, 3))
         self.assertEqual(result, (0, 0, 0))
+
+
+class TestRenderToFile(TestCompBase):
+    @patch('csp.comp.scad_render_to_file')
+    def test_render_to_file_passes_filename(self, mock_render):
+        self.comp.render_to_file('my_file.scad')
+        args = mock_render.call_args[0]
+        self.assertEqual(args[1], 'my_file.scad')
+
+    @patch('csp.comp.scad_render_to_file')
+    def test_render_to_file_with_default_filename(self, mock_render):
+        self.comp.render_to_file()
+        args = mock_render.call_args[0]
+        self.assertEqual(args[1], 'output.scad')
+
+    @patch('csp.comp.scad_render_to_file')
+    def test_render_to_file_passes_rendered_object(self, mock_render):
+        self.comp.render_to_file('test.scad')
+        args = mock_render.call_args[0]
+        render_text = "".join(str(args[0]).split())
+        self.assertIsNotNone(args[0])
+        self.assertEqual(render_text, "union(){cube(size=[10,20,30]);}")
 
 
 if __name__ == '__main__':

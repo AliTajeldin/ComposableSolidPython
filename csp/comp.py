@@ -179,6 +179,35 @@ class Comp(ABC):
 
     return out
 
+  def compute_children_bbox(self) -> tuple[Vec3, Vec3]:
+    """compute bounding box of all placed children. returns (min_pos, max_pos)."""
+    if not self._r_children:
+      return ((0,0,0), (0,0,0))
+    
+    # collect all child comp objects that were placed (they have _rpos and _rdim)
+    mins = [float('inf'), float('inf'), float('inf')]
+    maxs = [float('-inf'), float('-inf'), float('-inf')]
+    
+    for child in self._r_children:
+      # find the corresponding comp object by looking through attributes
+      pass
+    
+    # iterate through all attributes to find child comps with _rpos/_rdim
+    for attr_name in dir(self):
+      attr = getattr(self, attr_name)
+      if isinstance(attr, Comp) and hasattr(attr, '_rpos') and hasattr(attr, '_rdim'):
+        pos = attr._rpos
+        dim = attr._rdim
+        for i in range(3):
+          mins[i] = min(mins[i], pos[i])
+          maxs[i] = max(maxs[i], pos[i] + dim[i])
+    
+    return (tuple(mins), tuple(maxs))
+
+  def render_to_file(self, filename: str = 'output.scad'):
+    r = self.render_all()
+    scad_render_to_file(r, filename)
+    
   # --------- Helper methods ------------
 
   def color(self, cv: Vec3, comp: OpenSCADObject):
