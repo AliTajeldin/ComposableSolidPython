@@ -114,7 +114,7 @@ class Comp(ABC):
       """compute offset based on `pos` character.  `pos` must be one of possible option characters in `opt`.
          `opt` must be 3 characters.  First means shift least, middle is for center, and right char is for furthest away to parent edge.
          For exampe, x-axis would use 'LCR' to designate the three options for left/center/right, whereas
-         y-axis would use 'BCT' for bottom, center, right.
+         z-axis would use 'BCT' for bottom, center, top.
          pv, cv are the parent and component to place dimensions in current axis.
       """
       if pos not in opt:
